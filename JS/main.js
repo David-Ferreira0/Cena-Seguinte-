@@ -39,7 +39,6 @@ const previaHtml = refs.lista.innerHTML;
 const quantidadePrevia = refs.lista.children.length;
 const reduzMovimento = matchMedia('(prefers-reduced-motion: reduce)');
 
-/* ---------- Favoritos (localStorage) ---------- */
 
 const chaveFav = 'planoserie:favoritos';
 
@@ -77,7 +76,7 @@ const alternarFavorito = (show) => {
   try {
     localStorage.setItem(chaveFav, JSON.stringify(favoritos));
   } catch {
-    // Armazenamento indisponível: a lista vale só nesta sessão.
+   
   }
 
   refs.contagem.textContent = favoritos.length;
@@ -92,7 +91,7 @@ const aoFavoritar = (show, botao) => {
   if (modoLista) renderizar();
 };
 
-/* ---------- Lista, filtros e ordenação ---------- */
+
 
 let resultados = [];
 let modoLista = false;
@@ -171,7 +170,7 @@ const alternarLista = () => {
   }
 };
 
-/* ---------- Busca (debounce + link compartilhável) ---------- */
+
 
 let buscaReq;
 let temporizadorBusca;
@@ -244,7 +243,6 @@ refs.ordem.addEventListener('change', renderizar);
 refs.genero.addEventListener('change', renderizar);
 refs.verLista.addEventListener('click', alternarLista);
 
-/* ---------- Detalhes: elenco e episódios ---------- */
 
 let detReq;
 
@@ -320,11 +318,11 @@ const carregarDetalhes = async (show) => {
   }
 };
 
-/* ---------- Destaque ---------- */
+
 
 let imagemReq;
 
-// Só o clique do usuário move o foco e rola a página; o rodízio nunca faz isso.
+
 const abrirSerie = async (show, interativo = false) => {
   imagemReq?.abort();
   const requisicao = new AbortController();
@@ -384,7 +382,7 @@ const abrirSerie = async (show, interativo = false) => {
 const destaques = [17861, 169, 73,15299, 431]; // IDs de séries em destaque 
 let indice = 0;
 let temporizador;
-// Quem pede menos movimento começa pausado, mas pode retomar pelo botão.
+
 let pausadoUsuario = reduzMovimento.matches;
 let pausadoTemporario = false;
 
@@ -427,8 +425,7 @@ refs.pausa.addEventListener('click', () => {
 });
 refs.fav.addEventListener('click', () => atual && alternarFavorito(atual));
 
-// Pausa ao passar o mouse só sobre o texto (o hero ocupa quase a tela toda)
-// e só com mouse de verdade; toque no celular não trava o rodízio.
+
 refs.copia.addEventListener('pointerenter', (e) => e.pointerType === 'mouse' && pausarTemporariamente(true));
 refs.copia.addEventListener('pointerleave', (e) => e.pointerType === 'mouse' && pausarTemporariamente(false));
 
@@ -443,7 +440,7 @@ reduzMovimento.addEventListener('change', () => {
   agendar();
 });
 
-/* ---------- Agenda de hoje (Brasil) ---------- */
+
 
 const carregarAgenda = async () => {
   try {
@@ -474,7 +471,7 @@ const carregarAgenda = async () => {
   }
 };
 
-/* ---------- Início ---------- */
+
 
 refs.contagem.textContent = favoritos.length;
 atualizarPausa();
