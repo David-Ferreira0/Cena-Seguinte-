@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#110e16">
+  <title>CenaSeguinte| Catálogo de séries</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./JS/main.js"></script>
+</head>
+<body>
+  <div class="fundo" aria-hidden="true"><img alt="" src="https://static.tvmaze.com/uploads/images/original_untouched/504/1262352.jpg"></div>
+  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="./index.html">Cena<span>Seguinte</span></a>
+      <form id="busca" role="search">
+        <label for="titulo">Nome da série</label>
+        <input id="titulo" name="titulo" type="search" autocomplete="off">
+        <button type="submit">Buscar</button>
+        <button type="button" id="verLista" class="secundario" aria-pressed="false">
+          Minha lista (<span id="contagem">0</span>)
+        </button>
+      </form>
+    </div>
+  </header>
+
+  <main id="conteudo" class="wrap">
+    <section class="hero" aria-labelledby="destaque">
+      <img src="https://static.tvmaze.com/uploads/images/original_untouched/504/1262352.jpg" alt="">
+      <div class="hero-copy">
+        <p class="kicker">Série em destaque</p>
+        <h1 id="destaque" tabindex="-1">Dark</h1>
+        <p id="metaDestaque" class="meta">2017 · Drama</p>
+        <p id="sinopse" class="sinopse">Três jovens desaparecem e suas famílias são afetadas por um mistério que envolve o tempo e o destino.</p>
+        <div class="acoes">
+          <a class="cta" href="https://www.tvmaze.com/shows/17861/dark">Ver no TVmaze</a>
+          <button type="button" id="favDestaque" class="secundario" aria-pressed="false">+ Minha lista</button>
+          <button type="button" id="pausa" class="secundario">Pausar destaques</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="catalog" aria-labelledby="catalogo">
+      <h2 id="catalogo">Explore o catálogo</h2>
+      <p id="status" role="status"></p>
+    
+      <div id="filtros" class="filtros" hidden>
+        <label>Ordenar por
+          <select id="ordem">
+            <option value="relevancia">Relevância</option>
+            <option value="nota">Nota</option>
+            <option value="ano">Ano (mais recente)</option>
+          </select>
+        </label>
+        <label>Gênero
+          <select id="genero"><option value="">Todos os gêneros</option></select>
+        </label>
+      </div>
+      <ul id="resultados" class="cards">
+        <li><article class="card">
+          <a href="https://www.tvmaze.com/shows/17861/dark">
+            <img src="https://static.tvmaze.com/uploads/images/original_untouched/504/1262352.jpg" alt="Pôster de Dark" width="210" height="295">
+            <span class="card-copy"><strong>Dark</strong><span class="linha">2017 · Drama</span></span>
+          </a>
+        </article></li>
+        <li><article class="card">
+          <a href="https://www.tvmaze.com/shows/169/breaking-bad">
+            <img src="https://static.tvmaze.com/uploads/images/medium_portrait/501/1253519.jpg" alt="Pôster de Breaking Bad" width="210" height="295">
+            <span class="card-copy"><strong>Breaking Bad</strong><span class="linha">Crime</span></span>
+          </a>
+        </article></li>
+        <li><article class="card">
+          <a href="https://www.tvmaze.com/shows/73/the-walking-dead">
+            <img src="https://static.tvmaze.com/uploads/images/medium_portrait/424/1061900.jpg" alt="Pôster de The Walking Dead" width="210" height="295">
+            <span class="card-copy"><strong>The Walking Dead</strong><span class="linha">Terror</span></span>
+          </a>
+        </article></li>
+          <li><article class="card">
+    <a href="https://www.tvmaze.com/shows/431">
+      <img src="https://static.tvmaze.com/uploads/images/original_untouched/41/104565.jpg" alt="Pôster de Game of Thrones" width="210" height="295">
+      <span class="card-copy"><strong>Friends</strong><span class="linha">Comédia</span></span>
+    </a>
+  </article></li>
+  <li><article class="card">
+          <a href="https://www.tvmaze.com/shows/15299">
+            <img src="https://static.tvmaze.com/uploads/images/original_untouched/619/1547768.jpg" alt="Pôster de Breaking Bad" width="210" height="295">
+            <span class="card-copy"><strong>The Boys</strong><span class="linha">Fantasia</span></span>
+          </a>
+        </article></li>
+      </ul>
+      
+    </section>
+
+    <section id="detalhes" class="detalhes" aria-labelledby="detTitulo" hidden>
+      <h2 id="detTitulo">Detalhes</h2>
+      <p id="detStatus" role="status"></p>
+      <dl id="detInfo" class="info"></dl>
+      <div class="detalhes-grade">
+        <div>
+          <h3>Elenco</h3>
+          <ul id="elenco" class="lista"></ul>
+        </div>
+        <div>
+          <h3>Episódios</h3>
+          <label>Temporada <select id="temporada"></select></label>
+          <ul id="episodios" class="lista"></ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="agenda" class="catalog" aria-labelledby="agendaTitulo" hidden>
+      <h2 id="agendaTitulo">Hoje na TV brasileira</h2>
+      <ul id="agendaLista" class="cards"></ul>
+    </section>
+  </main>
+
+  <footer class="wrap">Dados e pôsteres de <a href="https://www.tvmaze.com/">TVmaze</a>.</footer>
+</body>
+</html>
